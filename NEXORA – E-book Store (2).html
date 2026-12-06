@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEXORA – Read More. Learn More. Grow More.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#f6f4fd;--tx:#0f1a3c;--mut:#5b6486;--bd:#e7e4f4;--p1:#6d28d9;--p2:#a855f7;--grad:linear-gradient(135deg,#5b21b6,#9333ea 55%,#c084fc);--sh:0 10px 30px rgba(76,29,149,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1126;--bg2:#141a35;--tx:#eef0fb;--mut:#a3abcc;--bd:#262e55;--sh:0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0c1126;--bg2:#141a35;--tx:#eef0fb;--mut:#a3abcc;--bd:#262e55;--sh:0 10px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3,.logo{font-family:Sora,Inter,sans-serif;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--bd)}
+.hd{display:flex;align-items:center;gap:10px;height:60px}
+.logo{font-size:22px;font-weight:800;letter-spacing:.08em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer;margin-right:auto}
+nav.dk{display:none;gap:4px}
+.nl{background:none;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--mut);font-weight:500}
+.nl:hover,.nl.on{color:var(--p1);background:var(--bg2)}
+.ib{position:relative;background:var(--bg2);border:0;width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:18px}
+.bdg{position:absolute;top:-4px;right:-4px;background:var(--grad);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-weight:600}
+.drawer{position:fixed;inset:0;z-index:70;background:rgba(10,15,40,.5);animation:fade .2s}
+.drawer>div{background:var(--bg);width:78%;max-width:300px;height:100%;padding:24px 16px;display:flex;flex-direction:column;gap:4px;animation:slide .25s}
+.drawer .nl{text-align:left;font-size:17px;padding:12px}
+@keyframes fade{from{opacity:0}}@keyframes slide{from{transform:translateX(-100%)}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-12px) rotate(var(--r))}}
+@keyframes blob{50%{transform:scale(1.2) translate(20px,-20px)}}
+.view{animation:up .5s both}
+.btn{border:0;cursor:pointer;background:var(--grad);color:#fff;padding:12px 22px;border-radius:12px;font-weight:600;box-shadow:0 6px 18px rgba(124,58,237,.35);transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.sm{padding:9px 12px;font-size:13px;width:100%;box-shadow:none}
+.btn.ghost{background:var(--bg2);color:var(--p1);box-shadow:none;border:1px solid var(--bd)}
+.hero{position:relative;overflow:hidden;background:var(--bg2);border-radius:0 0 28px 28px;padding:40px 0 34px}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5;animation:blob 9s infinite;background:var(--grad)}
+.hero .wrap{position:relative;display:grid;gap:28px}
+.pill{display:inline-block;background:var(--bg);border:1px solid var(--bd);color:var(--p1);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,8vw,56px);font-weight:800;letter-spacing:-.02em}
+.hero h1 span,.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:14px 0 20px;max-width:480px}
+.sbar{display:flex;gap:8px;background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:6px;box-shadow:var(--sh)}
+.sbar input{flex:1;min-width:0;border:0;background:none;outline:0;padding:8px 10px}
+.stats{display:flex;gap:22px;margin-top:20px}.stats b{font:700 20px Sora}.stats small{display:block;color:var(--mut)}
+.fl{position:relative;height:250px}
+.fl .cover{position:absolute;width:120px;animation:float 5s infinite;--r:var(--rr)}
+section.sec{padding:34px 0}
+.sh{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}
+.sh h2{font-size:22px}.sh button{background:none;border:0;color:var(--p1);font-weight:600;cursor:pointer}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cat{background:var(--bg2);border:1px solid var(--bd);border-radius:16px;padding:16px 12px;text-align:left;cursor:pointer;transition:.2s}
+.cat:hover,.cat.on{background:var(--grad);color:#fff;transform:translateY(-3px)}
+.cat span{font-size:26px;display:block;margin-bottom:6px}.cat b{font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--bg);border:1px solid var(--bd);border-radius:18px;overflow:hidden;cursor:pointer;transition:.25s;animation:up .5s both;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+.cb{padding:10px;display:flex;flex-direction:column;gap:3px;flex:1}.cb small{color:var(--p1);font-weight:600;font-size:11px}
+.cb h3{font-size:14px;font-weight:700}.cb p{color:var(--mut);font-size:12px}.rt{font-size:12px;color:#d97706}
+.pr{margin:4px 0 6px;display:flex;gap:6px;align-items:baseline}.pr b{font-size:16px}.pr s{color:var(--mut);font-size:12px}.cb .btn{margin-top:auto}
+.cover{aspect-ratio:3/4;border-radius:10px;color:#fff;padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(30,10,80,.3)}
+.card .cover{border-radius:0;box-shadow:none}
+.cover b{font:700 15px/1.2 Sora;position:relative;z-index:1}.cover i{font-size:11px;opacity:.85;position:relative;z-index:1}
+.cv-top{position:absolute;top:12px;left:12px;font:700 9px Sora;letter-spacing:.2em;opacity:.8}
+.cv-orb{position:absolute;top:-30px;right:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.2)}
+.cover.big{width:min(70%,260px);margin:0 auto;padding:22px 18px}.cover.big b{font-size:22px}.cover.big i{font-size:13px}
+.scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}.scroll .card{min-width:160px;scroll-snap-align:start}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.chip{white-space:nowrap;border:1px solid var(--bd);background:var(--bg);padding:8px 14px;border-radius:99px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent}
+.in{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:12px;padding:12px 14px;outline:0;margin-bottom:12px}.in:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(168,85,247,.2)}
+.banner{background:var(--grad);color:#fff;border-radius:22px;padding:26px 20px;display:grid;gap:10px}
+.det{display:grid;gap:24px;padding:24px 0}.det h1{font-size:26px}
+.box{background:var(--bg2);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:14px 0}
+.box li{margin:6px 0 6px 18px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.meta span{background:var(--bg2);padding:4px 10px;border-radius:99px;font-size:12px}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}.row .cover{width:60px;padding:6px;flex:none}.row .cover b,.row .cover i,.row .cv-top,.row .cv-orb{display:none}
+.row div{flex:1;min-width:0}.row h3{font-size:15px}
+.tot{background:var(--bg2);border-radius:18px;padding:18px;margin-top:16px;display:grid;gap:8px}.tot div{display:flex;justify-content:space-between}
+.auth{max-width:420px;margin:30px auto;padding:22px;border:1px solid var(--bd);border-radius:22px;box-shadow:var(--sh)}
+.tabs{display:flex;background:var(--bg2);border-radius:12px;padding:4px;margin:14px 0}.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:9px;cursor:pointer;font-weight:600}.tabs .on{background:var(--bg);color:var(--p1);box-shadow:var(--sh)}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.page{padding:28px 0 10px}.page h1{font-size:28px;margin-bottom:8px}.two{display:grid;gap:12px;margin:18px 0}
+.empty{text-align:center;padding:50px 10px;color:var(--mut)}.empty span{font-size:48px;display:block}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(10,15,40,.6);display:grid;place-items:center;padding:16px;animation:fade .2s}
+.modal>div{background:var(--bg);border-radius:20px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:22px}.modal p{margin:12px 0;font-family:Georgia,serif;font-size:16px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0f1a3c;color:#fff;padding:12px 18px;border-radius:14px;z-index:90;animation:up .3s;max-width:90%;text-align:center;font-size:14px;box-shadow:var(--sh)}
+footer{background:#0f1a3c;color:#c9cdea;margin-top:40px;padding:36px 0 20px;border-radius:28px 28px 0 0}
+footer .logo{font-size:24px;display:inline-block}footer .g{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0}
+footer h4{color:#fff;margin-bottom:8px;font-size:14px}footer a{display:block;color:#c9cdea;padding:4px 0;cursor:pointer;font-size:14px}footer a:hover{color:#c084fc}
+.nw{display:flex;gap:8px;grid-column:1/-1}.nw input{flex:1;min-width:0;border-radius:12px;border:0;padding:11px;background:#1c2750;color:#fff}
+.cp{border-top:1px solid #26305f;padding-top:14px;font-size:12px;color:#8e96c4}
+@media(min-width:720px){nav.dk{display:flex}.mb{display:none}.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}.fl{height:340px}.fl .cover{width:150px}
+.cats{grid-template-columns:repeat(5,1fr)}.grid{grid-template-columns:repeat(4,1fr)}.det{grid-template-columns:320px 1fr}.two{grid-template-columns:1fr 1fr}footer .g{grid-template-columns:1.5fr 1fr 1fr 1.2fr}.banner{grid-template-columns:1fr auto;align-items:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+<script>
+const {useState,useEffect,useContext,createContext}=React;
+const html=htm.bind(React.createElement);
+const X=createContext();
+let CATS=[["Business","💼"],["Artificial Intelligence","🤖"],["Technology","💻"],["Education","🎓"],["Finance","💰"],["Self Improvement","🌱"],["Digital Marketing","📣"],["Health & Lifestyle","🧘"],["Social Media","📱"],["Productivity","⚡"]];
+const G=[["#4c1d95","#a855f7"],["#0f172a","#7c3aed"],["#1e3a8a","#06b6d4"],["#be185d","#7c3aed"],["#064e3b","#10b981"],["#7c2d12","#f59e0b"],["#312e81","#ec4899"],["#0f766e","#84cc16"],["#9d174d","#f97316"],["#1e1b4b","#6366f1"],["#581c87","#22d3ee"],["#14532d","#a3e635"]];
+const D={Business:"Build, fund and scale a business with frameworks used by Indian founders.","Artificial Intelligence":"Use AI tools confidently, with practical prompts and workflows.",Technology:"Understand modern tech without the jargon, with hands-on examples.",Education:"Learn faster and retain more using evidence-based methods.",Finance:"Take control of money, savings and investing step by step.","Self Improvement":"Build habits and a mindset that compound over time.","Digital Marketing":"Grow traffic, leads and sales with repeatable strategies.","Health & Lifestyle":"Simple routines for better energy, sleep and balance.","Social Media":"Grow an audience and turn attention into income.",Productivity:"Focus deeply and finish what matters, every day."};
+let B=[
+[1,"The Founder’s Playbook","Aarav Mehta","Business",499,799,4.8,212,"fb"],
+[2,"Prompt Engineering Mastery","Neha Kapoor","Artificial Intelligence",599,999,4.9,264,"fb"],
+[3,"Cloud & DevOps Simplified","Rohan Iyer","Technology",449,699,4.6,198,"n"],
+[4,"Smart Learning Habits","Dr. Meera Nair","Education",349,549,4.5,156,"f"],
+[5,"Money Mindset India","Karan Malhotra","Finance",399,649,4.7,230,"fb"],
+[6,"Atomic Mornings","Ananya Rao","Self Improvement",299,499,4.8,180,"b"],
+[7,"SEO & Content Growth Blueprint","Vikram Shah","Digital Marketing",549,899,4.6,244,"f"],
+[8,"The Balanced Life","Dr. Isha Verma","Health & Lifestyle",349,549,4.4,170,"n"],
+[9,"Reels to Revenue","Simran Kaur","Social Media",399,699,4.7,142,"bn"],
+[10,"Deep Work Daily","Aditya Desai","Productivity",329,549,4.7,188,"b"],
+[11,"AI for Everyday Business","Pooja Sethi","Artificial Intelligence",649,999,4.9,276,"fn"],
+[12,"Investing 101 for Beginners","Rahul Bansal","Finance",379,599,4.5,204,"n"]
+].map(a=>({id:a[0],title:a[1],author:a[2],cat:a[3],price:a[4],mrp:a[5],rating:a[6],pages:a[7],f:a[8]}));
+const store=(k,v)=>{try{if(v===undefined){return JSON.parse(localStorage.getItem(k))}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const DEF={pin:"nexora123",pay:"demo",upi:"",rzp:"",email:"hello@nexora.example",phone:"+91 00000 00000",addr:"Bengaluru, India",coupon:"NEXORA10",off:10,notice:""};
+try{const sb=store("nx_books");if(sb&&sb.length)B=sb;const sc=store("nx_cats");if(sc&&sc.length)CATS=sc}catch(e){}
+const gOf=b=>b.g||G[(b.id-1)%G.length];
+let ADM=false;
+const readImg=(file,cb)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement("canvas"),w=360,h=480;c.width=w;c.height=h;const x=c.getContext("2d"),k=Math.max(w/i.width,h/i.height);x.drawImage(i,(w-i.width*k)/2,(h-i.height*k)/2,i.width*k,i.height*k);cb(c.toDataURL("image/jpeg",.8))};i.src=r.result};r.readAsDataURL(file)};
+
+const Cover=({b,big})=>{const g=gOf(b);return html`<div className=${"cover"+(big?" big":"")} style=${b.img?{background:`#ddd url(${b.img}) center/cover`}:{background:`linear-gradient(145deg,${g[0]},${g[1]})`}}>${b.img?null:html`<${React.Fragment}><span className="cv-top">NEXORA</span><span className="cv-orb"></span><b>${b.title}</b><i>${b.author}</i><//>`}</div>`};
+
+const Card=({b,i=0})=>{const {go,add,cart,lib}=useContext(X);const own=lib.includes(b.id),inC=cart.includes(b.id);
+return html`<article className="card" style=${{animationDelay:i*60+"ms"}} onClick=${()=>go("book",b.id)}><${Cover} b=${b}/><div className="cb"><small>${b.cat}</small><h3>${b.title}</h3><p>${b.author}</p><div className="rt">★ ${b.rating}</div><div className="pr"><b>₹${b.price}</b><s>₹${b.mrp}</s></div><button className="btn sm" onClick=${e=>{e.stopPropagation();own?go("library"):inC?go("cart"):add(b)}}>${own?"Read in Library":inC?"In cart – View":"Add to cart"}</button></div></article>`};
+
+const Section=({title,list,link,scroll})=>{const {go}=useContext(X);
+return html`<section className="sec wrap"><div className="sh"><h2>${title}</h2><button onClick=${()=>go("browse",link)}>View all →</button></div><div className=${scroll?"scroll":"grid"}>${list.map((b,i)=>html`<${Card} key=${b.id} b=${b} i=${i}/>`)}</div></section>`};
+
+const Cats=({cur,pick})=>html`<div className="cats">${CATS.map(([c,e])=>html`<button key=${c} className=${"cat"+(cur===c?" on":"")} onClick=${()=>pick(c)}><span>${e}</span><b>${c}</b></button>`)}</div>`;
+
+const Head=()=>{const {go,route,cart,user,menu,setMenu}=useContext(X);
+const L=[["home","Home"],["browse","Books"],["library","My Library"],["about","About"],["contact","Contact"]];
+const nav=(k)=>{setMenu(false);go(k)};
+return html`<header><div className="wrap hd"><button className="ib mb" aria-label="Menu" onClick=${()=>setMenu(true)}>☰</button><span className="logo" onClick=${()=>nav("home")}>NEXORA</span>
+<nav className="dk">${L.map(([k,t])=>html`<button key=${k} className=${"nl"+(route.name===k?" on":"")} onClick=${()=>nav(k)}>${t}</button>`)}</nav>
+<button className="ib" aria-label="Search" onClick=${()=>nav("browse")}>🔍</button>
+<button className="ib" aria-label="Cart" onClick=${()=>nav("cart")}>🛒${cart.length?html`<span className="bdg">${cart.length}</span>`:null}</button>
+<button className="ib" aria-label="Account" onClick=${()=>nav(user?"library":"login")}>👤</button></div>
+${menu?html`<div className="drawer" onClick=${()=>setMenu(false)}><div onClick=${e=>e.stopPropagation()}><span className="logo" style=${{marginBottom:16}}>NEXORA</span>${L.concat([["cart","Cart"],[user?"library":"login",user?"Hi, "+user.name.split(" ")[0]:"Login / Sign up"]]).map(([k,t])=>html`<button key=${t} className="nl" onClick=${()=>nav(k)}>${t}</button>`)}</div></div>`:null}</header>`};
+
+const Home=()=>{const {go,setQ,S}=useContext(X);const [s,setS]=useState("");
+const sub=e=>{e.preventDefault();setQ(s);go("browse")};
+return html`<div className="view">${S.notice?html`<div style=${{background:"var(--grad)",color:"#fff",textAlign:"center",padding:"8px 12px",fontSize:13}}>${S.notice}</div>`:null}<div className="hero"><div className="blob" style=${{width:260,height:260,top:-80,right:-60}}></div><div className="blob" style=${{width:200,height:200,bottom:-80,left:-40,opacity:.3}}></div>
+<div className="wrap"><div><span className="pill">✨ ${B.length} e-books and growing</span><h1>Read More.<br/><span>Learn More.</span><br/>Grow More.</h1><p>NEXORA is your premium library of expert-written e-books on business, AI, finance and personal growth.</p>
+<form className="sbar" onSubmit=${sub}><input value=${s} onChange=${e=>setS(e.target.value)} placeholder="Search e-books, authors, topics…" aria-label="Search"/><button className="btn" style=${{padding:"10px 16px"}}>Search</button></form>
+<div className="stats"><div><b>${B.length}</b><small>E-books</small></div><div><b>${CATS.length}</b><small>Categories</small></div><div><b>4.7★</b><small>Avg. rating</small></div></div></div>
+<div className="fl">${[[0,10,4,-6],[1,100,40,5],[2,40,120,-3]].filter(a=>B[a[0]]).map(([n,l,t,r],i)=>html`<div key=${i} style=${{position:"absolute",left:l+"px",top:t+"px",width:0}}><div style=${{"--rr":r+"deg",animationDelay:i*.8+"s",position:"relative"}} className="fl-in"><div className="cover" style=${{width:130,position:"relative",background:`linear-gradient(145deg,${gOf(B[n])[0]},${gOf(B[n])[1]})`,animation:"float 5s "+i*.8+"s infinite","--r":r+"deg"}}><span className="cv-top">NEXORA</span><b>${B[n].title}</b><i>${B[n].author}</i></div></div></div>`)}</div></div></div>
+<section className="sec wrap"><div className="sh"><h2>All Categories</h2></div><${Cats} pick=${c=>go("browse",c)}/></section>
+<${Section} title="Featured E-books" list=${B.filter(b=>b.f.includes("f"))} link="" scroll=${true}/>
+<${Section} title="Best Selling" list=${B.filter(b=>b.f.includes("b"))} link=""/>
+<${Section} title="Latest E-books" list=${B.filter(b=>b.f.includes("n"))} link="" scroll=${true}/>
+<div className="wrap"><div className="banner"><div><h2>Get ${S.off}% off your first order</h2><p>Use code <b>${S.coupon}</b> at checkout (demo coupon).</p></div><button className="btn ghost" onClick=${()=>go("browse")}>Start reading</button></div></div></div>`};
+
+const Browse=()=>{const {route,q,setQ,go}=useContext(X);const [cat,setCat]=useState(route.arg||"");const [sort,setSort]=useState("pop");
+useEffect(()=>setCat(route.arg||""),[route.arg]);
+let l=B.filter(b=>(!cat||b.cat===cat)&&(b.title+b.author+b.cat).toLowerCase().includes(q.toLowerCase()));
+l=[...l].sort((a,b)=>sort==="lo"?a.price-b.price:sort==="hi"?b.price-a.price:b.rating-a.rating);
+return html`<div className="view wrap page"><h1>Browse E-books</h1><input className="in" value=${q} onChange=${e=>setQ(e.target.value)} placeholder="Search by title, author or category…" aria-label="Search"/>
+<div className="chips">${[["","All"],...CATS.map(c=>[c[0],c[0]])].map(([v,t])=>html`<button key=${t} className=${"chip"+(cat===v?" on":"")} onClick=${()=>setCat(v)}>${t}</button>`)}</div>
+<div className="sh"><small>${l.length} result${l.length===1?"":"s"}</small><select className="chip" value=${sort} onChange=${e=>setSort(e.target.value)}><option value="pop">Top rated</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+${l.length?html`<div className="grid">${l.map((b,i)=>html`<${Card} key=${b.id} b=${b} i=${i}/>`)}</div>`:html`<div className="empty"><span>🔎</span><p>No e-books found. Try another search.</p><br/><button className="btn" onClick=${()=>{setQ("");setCat("")}}>Clear filters</button></div>`}</div>`};
+
+const Detail=()=>{const {route,add,cart,lib,go,setReader}=useContext(X);const b=B.find(x=>x.id===route.arg);if(!b)return null;
+const own=lib.includes(b.id),inC=cart.includes(b.id),rel=B.filter(x=>x.cat===b.cat&&x.id!==b.id).concat(B.filter(x=>x.cat!==b.cat)).slice(0,4);
+return html`<div className="view wrap"><div className="det"><div><${Cover} b=${b} big=${true}/></div><div><small className="grad" style=${{fontWeight:600}}>${b.cat}</small><h1>${b.title}</h1><p style=${{color:"var(--mut)"}}>by ${b.author}</p>
+<div className="meta"><span>★ ${b.rating} rating</span><span>${b.pages} pages</span><span>PDF + ePub</span><span>English</span></div>
+<div className="pr"><b style=${{fontSize:30}}>₹${b.price}</b><s>₹${b.mrp}</s><span className="grad" style=${{fontWeight:700}}>${Math.round(100-b.price/b.mrp*100)}% off</span></div>
+<p>${b.desc||(D[b.cat]||"")+" "+b.title+" breaks complex ideas into short chapters you can finish on your commute."}</p>
+<div className="box"><b>What you’ll learn</b><ul><li>Proven frameworks you can apply this week</li><li>Real examples from Indian professionals and creators</li><li>Checklists, templates and 30-day action plans</li></ul></div>
+<div style=${{display:"flex",gap:10,flexWrap:"wrap"}}>${own?html`<button className="btn" onClick=${()=>go("library")}>Open in Library</button>`:html`<button className="btn" onClick=${()=>{!inC&&add(b);go("cart")}}>${inC?"Go to cart":"Buy now"}</button><button className="btn ghost" onClick=${()=>add(b)}>${inC?"Added ✓":"Add to cart"}</button>`}<button className="btn ghost" onClick=${()=>setReader(b)}>Read sample</button></div></div></div>
+<${Section} title="You may also like" list=${rel} link=${b.cat} scroll=${true}/></div>`};
+
+const Cart=()=>{const {cart,drop,go,user,setLib,setCart,toast,S,addOrder}=useContext(X);const [cp,setCp]=useState("");const [ok,setOk]=useState(false);
+const items=cart.map(id=>B.find(b=>b.id===id)).filter(Boolean),sub=items.reduce((s,b)=>s+b.price,0),dis=ok?Math.round(sub*S.off/100):0;
+const pay=()=>{if(!user){toast("Please log in to continue");return go("login")}setLib(l=>[...new Set([...l,...cart])]);addOrder({ids:cart,total:sub-dis,email:user.email,name:user.name});setCart([]);toast("Demo checkout complete – no payment was taken");go("library")};
+return html`<div className="view wrap page"><h1>Your Cart</h1>${items.length?html`<div>${items.map(b=>html`<div className="row" key=${b.id}><${Cover} b=${b}/><div><h3>${b.title}</h3><small style=${{color:"var(--mut)"}}>${b.author}</small></div><b>₹${b.price}</b><button className="ib" aria-label="Remove" onClick=${()=>drop(b.id)}>✕</button></div>`)}
+<div style=${{display:"flex",gap:8,marginTop:16}}><input className="in" style=${{margin:0}} value=${cp} onChange=${e=>setCp(e.target.value)} placeholder="Coupon code"/><button className="btn ghost" onClick=${()=>{const v=!!S.coupon&&cp.trim().toUpperCase()===S.coupon.toUpperCase();setOk(v);toast(v?S.off+"% coupon applied":"Invalid coupon")}}>Apply</button></div>
+<div className="tot"><div><span>Subtotal</span><span>₹${sub}</span></div><div><span>Discount</span><span>−₹${dis}</span></div><div style=${{fontWeight:700,fontSize:18}}><span>Total</span><span>₹${sub-dis}</span></div><button className="btn" onClick=${pay}>Checkout (demo)</button><p className="note">Prototype only: no payment gateway or database is connected. Checkout simulates a purchase and unlocks the book in My Library.</p></div></div>`:html`<div className="empty"><span>🛒</span><p>Your cart is empty.</p><br/><button className="btn" onClick=${()=>go("browse")}>Browse e-books</button></div>`}</div>`};
+
+const Auth=({start})=>{const {setUser,go,toast}=useContext(X);const [m,setM]=useState(start);const [f,setF]=useState({name:"",email:"",pw:""});
+const set=k=>e=>setF({...f,[k]:e.target.value});
+const sub=e=>{e.preventDefault();const n=m==="signup"?f.name:f.email.split("@")[0];setUser({name:n||"Reader",email:f.email});toast("Welcome to NEXORA, "+(n||"Reader")+"!");go("library")};
+return html`<div className="view wrap"><form className="auth" onSubmit=${sub}><h1 className="logo grad" style=${{fontSize:26}}>NEXORA</h1><p style=${{color:"var(--mut)"}}>Read More. Learn More. Grow More.</p>
+<div className="tabs"><button type="button" className=${m==="login"?"on":""} onClick=${()=>setM("login")}>Log in</button><button type="button" className=${m==="signup"?"on":""} onClick=${()=>setM("signup")}>Sign up</button></div>
+${m==="signup"?html`<input className="in" required placeholder="Full name" value=${f.name} onChange=${set("name")}/>`:null}
+<input className="in" type="email" required placeholder="Email address" value=${f.email} onChange=${set("email")}/><input className="in" type="password" required minLength="6" placeholder="Password" value=${f.pw} onChange=${set("pw")}/>
+<button className="btn" style=${{width:"100%"}}>${m==="login"?"Log in":"Create account"}</button><p className="note">Demo UI only: nothing is verified or stored on a server. Any details will work.</p></form></div>`};
+
+const Library=()=>{const {lib,user,go,setReader,toast,setUser}=useContext(X);
+if(!user)return html`<div className="view wrap page"><div className="empty"><span>🔒</span><p>Log in to see your library.</p><br/><button className="btn" onClick=${()=>go("login")}>Log in</button></div></div>`;
+const items=B.filter(b=>lib.includes(b.id));
+return html`<div className="view wrap page"><div className="sh"><div><h1>My Library</h1><small style=${{color:"var(--mut)"}}>${user.name} · ${user.email}</small></div><button onClick=${()=>{setUser(null);toast("Logged out");go("home")}}>Log out</button></div>
+${items.length?html`<div className="grid">${items.map(b=>html`<div className="card" key=${b.id}><${Cover} b=${b}/><div className="cb"><h3>${b.title}</h3><p>${b.author}</p><button className="btn sm" onClick=${()=>setReader(b)}>Read</button><button className="btn sm ghost" style=${{marginTop:6}} onClick=${()=>b.file?window.open(b.file,"_blank","noopener"):toast("Download link not added by the owner yet")}>Download</button></div></div>`)}</div>`:html`<div className="empty"><span>📚</span><p>Your purchased e-books will appear here.</p><br/><button className="btn" onClick=${()=>go("browse")}>Find your next read</button></div>`}</div>`};
+
+const About=()=>{const {go}=useContext(X);return html`<div className="view wrap page"><h1>About <span className="grad">NEXORA</span></h1><p style=${{color:"var(--mut)"}}>NEXORA is a premium e-book store built for curious Indians who want to learn practical skills and grow faster. Every title is written by an expert and designed to be read on your phone.</p>
+<div className="two">${[["🎯","Our mission","Make high-quality knowledge affordable and easy to read anywhere."],["✍️","Expert authors","Practitioners from business, tech, finance and wellness."],["📱","Mobile-first","Comfortable reading on any Android screen."],["💜","Fair pricing","Premium e-books priced in ₹ for Indian readers."]].map(([e,t,d])=>html`<div className="box" key=${t} style=${{margin:0}}><h3>${e} ${t}</h3><p style=${{color:"var(--mut)"}}>${d}</p></div>`)}</div><button className="btn" onClick=${()=>go("browse")}>Explore the store</button></div>`};
+
+const Contact=()=>{const {toast,S}=useContext(X);const [f,setF]=useState({n:"",e:"",m:""});
+return html`<div className="view wrap page"><h1>Contact us</h1><p style=${{color:"var(--mut)",marginBottom:16}}>Questions about a book or your account? Send us a note.</p>
+<div className="two"><form onSubmit=${e=>{e.preventDefault();toast("Thanks! (Demo: message not actually sent)");setF({n:"",e:"",m:""})}}><input className="in" required placeholder="Your name" value=${f.n} onChange=${e=>setF({...f,n:e.target.value})}/><input className="in" type="email" required placeholder="Email" value=${f.e} onChange=${e=>setF({...f,e:e.target.value})}/><textarea className="in" rows="5" required placeholder="How can we help?" value=${f.m} onChange=${e=>setF({...f,m:e.target.value})}></textarea><button className="btn">Send message</button></form>
+<div className="box" style=${{margin:0}}><h3>Reach us</h3><p>📧 ${S.email}</p><p>📞 ${S.phone}</p><p>📍 ${S.addr}</p></div></div></div>`};
+
+const Fld=({l,children})=>html`<label style=${{display:"block",fontSize:12,color:"var(--mut)"}}>${l}${children}</label>`;
+const smb={padding:"8px 12px"};
+
+const BookForm=({b,done})=>{const {saveBooks,toast}=useContext(X);
+const [f,setF]=useState({title:"",author:"",cat:CATS[0][0],price:299,mrp:499,pages:150,rating:4.5,f:"",desc:"",file:"",img:"",...b});
+const set=k=>e=>setF({...f,[k]:e.target.value});
+const tg=c=>setF({...f,f:f.f.includes(c)?f.f.replace(c,""):f.f+c});
+const save=e=>{e.preventDefault();const o={...f,price:+f.price,mrp:+f.mrp,pages:+f.pages,rating:+f.rating};if(o.mrp<o.price)o.mrp=o.price;
+if(b.id){saveBooks(B.map(x=>x.id===b.id?o:x))}else{o.id=Math.max(0,...B.map(x=>x.id))+1;o.g=G[o.id%G.length];saveBooks([...B,o])}
+toast("E-book saved");done()};
+return html`<form className="box" onSubmit=${save}><h3 style=${{marginBottom:10}}>${b.id?"Edit e-book":"Add new e-book"}</h3>
+<${Fld} l="Title"><input className="in" required value=${f.title} onChange=${set("title")}/><//>
+<${Fld} l="Author"><input className="in" required value=${f.author} onChange=${set("author")}/><//>
+<${Fld} l="Category"><select className="in" value=${f.cat} onChange=${set("cat")}>${CATS.map(c=>html`<option key=${c[0]}>${c[0]}</option>`)}</select><//>
+<div style=${{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+<${Fld} l="Selling price ₹"><input className="in" type="number" min="0" required value=${f.price} onChange=${set("price")}/><//>
+<${Fld} l="MRP ₹ (cut price)"><input className="in" type="number" min="0" value=${f.mrp} onChange=${set("mrp")}/><//>
+<${Fld} l="Pages"><input className="in" type="number" min="1" value=${f.pages} onChange=${set("pages")}/><//>
+<${Fld} l="Rating (0-5)"><input className="in" type="number" step="0.1" min="0" max="5" value=${f.rating} onChange=${set("rating")}/><//></div>
+<div className="chips">${[["f","Featured"],["b","Best seller"],["n","Latest"]].map(([c,t])=>html`<button type="button" key=${c} className=${"chip"+(f.f.includes(c)?" on":"")} onClick=${()=>tg(c)}>${t}</button>`)}</div>
+<${Fld} l="Description"><textarea className="in" rows="4" value=${f.desc} onChange=${set("desc")}></textarea><//>
+<${Fld} l="Download link (https://… Google Drive / your file URL)"><input className="in" type="url" value=${f.file} onChange=${set("file")}/><//>
+<${Fld} l="Cover image (optional, otherwise auto cover)"><input className="in" type="file" accept="image/*" onChange=${e=>e.target.files[0]&&readImg(e.target.files[0],d=>setF(x=>({...x,img:d})))}/><//>
+${f.img?html`<button type="button" className="btn ghost" style=${smb} onClick=${()=>setF({...f,img:""})}>Remove cover image</button>`:null}
+<div style=${{display:"flex",gap:10,marginTop:12}}><button className="btn">Save</button><button type="button" className="btn ghost" onClick=${done}>Cancel</button></div></form>`};
+
+const BooksTab=()=>{const {saveBooks,toast}=useContext(X);const [ed,setEd]=useState(null);const [del,setDel]=useState(null);
+return html`<div><button className="btn" onClick=${()=>setEd({})}>+ Add new e-book</button>
+${ed?html`<${BookForm} key=${ed.id||"new"} b=${ed} done=${()=>setEd(null)}/>`:null}
+${B.map(b=>html`<div className="row" key=${b.id}><${Cover} b=${b}/><div><h3>${b.title}</h3><small style=${{color:"var(--mut)"}}>${b.cat} · ₹${b.price}</small></div>
+<button className="btn ghost" style=${smb} onClick=${()=>setEd(b)}>Edit</button>
+<button className="btn ghost" style=${smb} onClick=${()=>{if(del===b.id){saveBooks(B.filter(x=>x.id!==b.id));setDel(null);toast("E-book deleted")}else setDel(b.id)}}>${del===b.id?"Sure?":"🗑"}</button></div>`)}</div>`};
+
+const CatsTab=()=>{const {saveCats,toast}=useContext(X);const [em,setEm]=useState("📘");const [n,setN]=useState("");
+const add=ev=>{ev.preventDefault();const t=n.trim();if(!t||CATS.some(c=>c[0].toLowerCase()===t.toLowerCase()))return toast("Enter a new category name");saveCats([...CATS,[t,em||"📘"]]);setN("");toast("Category added")};
+return html`<div><form style=${{display:"flex",gap:8}} onSubmit=${add}><input className="in" style=${{width:70}} value=${em} onChange=${x=>setEm(x.target.value)} aria-label="Emoji"/><input className="in" placeholder="New category name" value=${n} onChange=${x=>setN(x.target.value)}/><button className="btn" style=${{height:46}}>Add</button></form>
+${CATS.map(([c,e])=>html`<div className="row" key=${c}><span style=${{fontSize:24}}>${e}</span><div><h3>${c}</h3><small style=${{color:"var(--mut)"}}>${B.filter(b=>b.cat===c).length} e-books</small></div>
+<button className="btn ghost" style=${smb} onClick=${()=>B.some(b=>b.cat===c)?toast("Move or delete its e-books first"):saveCats(CATS.filter(x=>x[0]!==c))}>🗑</button></div>`)}</div>`};
+
+const PayTab=()=>{const {S,setS,toast}=useContext(X);const [f,setF]=useState({pay:S.pay,upi:S.upi,rzp:S.rzp});
+const k=x=>({value:f[x],onChange:e=>setF({...f,[x]:e.target.value})});
+return html`<div><div className="box"><b>Payment settings</b><p className="note">This only saves your details in this browser. Real customer payments are NOT live yet: they need Razorpay/Cashfree plus a secure server. Never enter a secret key here.</p></div>
+<${Fld} l="Payment mode"><select className="in" ...${k("pay")}><option value="demo">Demo checkout (current)</option><option value="upi">UPI manual (planned)</option><option value="rzp">Razorpay (planned)</option></select><//>
+<${Fld} l="Your UPI ID (e.g. name@bank)"><input className="in" ...${k("upi")}/><//>
+<${Fld} l="Razorpay Key ID (public key only)"><input className="in" ...${k("rzp")}/><//>
+<button className="btn" onClick=${()=>{setS({...S,...f});toast("Payment settings saved")}}>Save payment settings</button></div>`};
+
+const SetTab=()=>{const {S,setS,orders,setOrders,toast,saveBooks,saveCats}=useContext(X);const [f,setF]=useState({...S,pin:""});
+const [bk,setBk]=useState(()=>JSON.stringify({books:B,cats:CATS,settings:S,orders}));
+const k=x=>({value:f[x],onChange:e=>setF({...f,[x]:e.target.value})});
+const imp=()=>{try{const d=JSON.parse(bk);if(d.books)saveBooks(d.books);if(d.cats)saveCats(d.cats);if(d.settings)setS({...DEF,...d.settings});if(d.orders)setOrders(d.orders);toast("Backup imported")}catch(e){toast("Invalid backup text")}};
+return html`<div><${Fld} l="Contact email"><input className="in" ...${k("email")}/><//><${Fld} l="Phone"><input className="in" ...${k("phone")}/><//><${Fld} l="Address"><input className="in" ...${k("addr")}/><//>
+<div style=${{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}><${Fld} l="Coupon code (blank = none)"><input className="in" ...${k("coupon")}/><//><${Fld} l="Coupon discount %"><input className="in" type="number" min="0" max="90" ...${k("off")}/><//></div>
+<${Fld} l="Homepage announcement (blank = hide)"><input className="in" ...${k("notice")}/><//>
+<${Fld} l="New owner PIN (blank = keep current)"><input className="in" type="password" ...${k("pin")}/><//>
+<button className="btn" onClick=${()=>{setS({...f,off:+f.off||0,pin:f.pin||S.pin});toast("Settings saved")}}>Save settings</button>
+<div className="box"><b>Backup / restore</b><p className="note">Your data lives only in this browser. Copy this text somewhere safe; paste it to restore.</p><textarea className="in" rows="4" value=${bk} onChange=${e=>setBk(e.target.value)}></textarea>
+<div style=${{display:"flex",gap:10}}><button className="btn ghost" onClick=${()=>{try{navigator.clipboard.writeText(bk).then(()=>toast("Copied"),()=>toast("Select the text and copy manually"))}catch(e){toast("Select the text and copy manually")}}}>Copy</button><button className="btn" onClick=${imp}>Import text</button></div></div></div>`};
+
+const Admin=()=>{const {S,orders,setOrders,toast,go}=useContext(X);const [ok,setOk]=useState(ADM);const [pin,setPin]=useState("");const [tab,setTab]=useState("dash");
+if(!ok)return html`<div className="view wrap"><form className="auth" onSubmit=${e=>{e.preventDefault();if(pin===S.pin){ADM=true;setOk(true)}else toast("Wrong PIN")}}><h2>Owner Panel</h2><p className="note">Enter the owner PIN. Default: nexora123 (change it in Settings). This is a simple lock on this device, not real server security.</p><br/><input className="in" type="password" placeholder="Owner PIN" value=${pin} onChange=${e=>setPin(e.target.value)}/><button className="btn" style=${{width:"100%"}}>Unlock</button></form></div>`;
+const T=[["dash","📊 Dashboard"],["books","📚 E-books"],["cats","🗂 Categories"],["orders","🧾 Orders"],["pay","💳 Payments"],["set","⚙️ Settings"]];
+const rev=orders.reduce((s,o)=>s+o.total,0);
+return html`<div className="view wrap page"><div className="sh"><h1>Owner Panel</h1><div><button onClick=${()=>go("home")}>Store</button> <button onClick=${()=>{ADM=false;setOk(false)}}>Lock</button></div></div>
+<div className="chips">${T.map(([k,t])=>html`<button key=${k} className=${"chip"+(tab===k?" on":"")} onClick=${()=>setTab(k)}>${t}</button>`)}</div>
+${tab==="dash"?html`<div><div style=${{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>${[["📚","E-books",B.length],["🗂","Categories",CATS.length],["🧾","Demo orders",orders.length],["💰","Demo revenue","₹"+rev]].map(([e,l,v])=>html`<div className="box" key=${l} style=${{margin:0}}><span style=${{fontSize:24}}>${e}</span><h2>${v}</h2><small style=${{color:"var(--mut)"}}>${l}</small></div>`)}</div>
+<div className="box"><b>Important</b><p className="note">Changes you make here are saved only in this browser, so customers on other phones will not see them yet. Orders are demo orders with no real payment. A shared database and real payments need a backend, which is the next step.</p></div></div>`
+:tab==="books"?html`<${BooksTab}/>`:tab==="cats"?html`<${CatsTab}/>`
+:tab==="orders"?html`<div>${orders.length?orders.map((o,i)=>html`<div className="box" key=${i}><b>₹${o.total}</b> · ${o.at}<br/><small>${o.name} (${o.email})</small><br/><small>${o.ids.map(id=>(B.find(b=>b.id===id)||{title:"Removed e-book"}).title).join(", ")}</small></div>`):html`<div className="empty"><span>🧾</span><p>No orders yet. Demo checkouts appear here.</p></div>`}${orders.length?html`<button className="btn ghost" onClick=${()=>{setOrders([]);toast("Orders cleared")}}>Clear orders</button>`:null}</div>`
+:tab==="pay"?html`<${PayTab}/>`:html`<${SetTab}/>`}</div>`};
+
+const Foot=()=>{const {go,toast}=useContext(X);
+return html`<footer><div className="wrap"><span className="logo">NEXORA</span><p style=${{fontSize:14}}>Read More. Learn More. Grow More.</p>
+<div className="g"><div><h4>Explore</h4><a onClick=${()=>go("home")}>Home</a><a onClick=${()=>go("browse")}>All e-books</a><a onClick=${()=>go("library")}>My Library</a><a onClick=${()=>go("cart")}>Cart</a></div>
+<div><h4>Categories</h4>${CATS.slice(0,5).map(([c])=>html`<a key=${c} onClick=${()=>go("browse",c)}>${c}</a>`)}</div>
+<div><h4>Company</h4><a onClick=${()=>go("about")}>About</a><a onClick=${()=>go("contact")}>Contact</a><a onClick=${()=>go("login")}>Login</a><a onClick=${()=>go("admin")}>Owner Panel</a><a onClick=${()=>toast("Policy pages are not part of this prototype")}>Privacy & Terms</a></div>
+<form className="nw" onSubmit=${e=>{e.preventDefault();toast("Subscribed! (demo)");e.target.reset()}}><input type="email" required placeholder="Email for new releases"/><button className="btn" style=${{padding:"10px 16px"}}>Join</button></form></div>
+<div className="cp">© 2026 NEXORA. Prototype: payments, accounts and storage are simulated.</div></div></footer>`};
+
+function App(){
+const parse=()=>{const h=location.hash.slice(1);if(h.startsWith("book-"))return{name:"book",arg:+h.slice(5)};return{name:["browse","cart","login","signup","library","about","contact","admin"].includes(h)?h:"home"}};
+const [route,setRoute]=useState(parse);const [cart,setCart]=useState(()=>store("nx_cart")||[]);const [lib,setLib]=useState(()=>store("nx_lib")||[]);const [user,setUser]=useState(()=>store("nx_user"));
+const [q,setQ]=useState("");const [menu,setMenu]=useState(false);const [S,setS]=useState(()=>({...DEF,...(store("nx_set")||{})}));const [orders,setOrders]=useState(()=>store("nx_ord")||[]);const [,bump]=useState(0);
+const saveBooks=a=>{B=a;store("nx_books",a);bump(x=>x+1)};const saveCats=a=>{CATS=a;store("nx_cats",a);bump(x=>x+1)};const addOrder=o=>setOrders(a=>[{at:new Date().toLocaleString("en-IN"),...o},...a]);const [reader,setReader]=useState(null);const [tt,setTt]=useState("");
+useEffect(()=>{store("nx_cart",cart)},[cart]);useEffect(()=>{store("nx_lib",lib)},[lib]);useEffect(()=>{store("nx_user",user)},[user]);useEffect(()=>{store("nx_set",S)},[S]);useEffect(()=>{store("nx_ord",orders)},[orders]);
+useEffect(()=>{const f=()=>setRoute(parse());window.addEventListener("hashchange",f);return()=>window.removeEventListener("hashchange",f)},[]);
+useEffect(()=>{if(!tt)return;const t=setTimeout(()=>setTt(""),2400);return()=>clearTimeout(t)},[tt]);
+const go=(name,arg)=>{const a=name==="book"?arg:(name==="browse"?arg||"":undefined);setRoute({name,arg:a});try{location.hash=name==="book"?"book-"+arg:name==="home"?"":name}catch(e){}window.scrollTo({top:0,behavior:"smooth"})};
+const toast=setTt;
+const add=b=>{if(lib.includes(b.id))return toast("Already in your library");setCart(c=>c.includes(b.id)?c:[...c,b.id]);toast("Added “"+b.title+"” to cart")};
+const drop=id=>setCart(c=>c.filter(x=>x!==id));
+const n=route.name;
+return html`<${X.Provider} value=${{route,go,cart,setCart,lib,setLib,user,setUser,q,setQ,menu,setMenu,reader,setReader,toast,add,drop,S,setS,orders,setOrders,saveBooks,saveCats,addOrder}}><${Head}/><main key=${n+(route.arg||"")}>
+${n==="home"?html`<${Home}/>`:n==="browse"?html`<${Browse}/>`:n==="book"?html`<${Detail}/>`:n==="cart"?html`<${Cart}/>`:n==="login"||n==="signup"?html`<${Auth} start=${n==="signup"?"signup":"login"}/>`:n==="library"?html`<${Library}/>`:n==="admin"?html`<${Admin}/>`:n==="about"?html`<${About}/>`:html`<${Contact}/>`}</main><${Foot}/>
+${reader?html`<div className="modal" onClick=${()=>setReader(null)}><div onClick=${e=>e.stopPropagation()}><h2>${reader.title}</h2><small>${reader.author} · Chapter 1 sample</small><p>Every great journey in ${reader.cat.toLowerCase()} begins with a single, deliberate step. In this chapter we map the landscape, name the common mistakes, and set a clear goal for the next thirty days.</p><p>Start small, measure honestly, and improve a little each week. The readers who succeed are rarely the most talented – they are the most consistent.</p><p style=${{fontSize:13,color:"var(--mut)"}}>Sample text for the NEXORA prototype.</p><button className="btn" onClick=${()=>setReader(null)}>Close</button></div></div>`:null}
+${tt?html`<div className="toast" role="status">${tt}</div>`:null}<//>`}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
+</body>
+</html>
